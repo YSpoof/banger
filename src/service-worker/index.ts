@@ -1,79 +1,47 @@
-import { buildFiles, publicFiles, version } from "virtual:typed-sw-extras";
+import { buildFiles, version } from "virtual:typed-sw-extras";
 
 declare let self: ServiceWorkerGlobalScope;
 
 const CACHE = `banger-${version}`;
-const ASSETS = [...buildFiles, ...publicFiles];
-
-console.log(ASSETS);
-
-const CACHE_DESTINATIONS = [
-  "audio",
-  "audioworklet",
-  "font",
-  "image",
-  "manifest",
-  "sharedworker",
-  "style",
-  "worker",
+const PAGE = "/";
+// The page and what it loads. The demo video is fetched only when played.
+const ASSETS = [
+  PAGE,
+  ...buildFiles.filter((file) => !file.endsWith(".html")),
+  "/favicon.svg",
+  "/disclaimer.html",
 ];
 
 self.addEventListener("install", (event) => {
-  async function addFilesToCache() {
-    const cache = await caches.open(CACHE);
-    await cache.addAll(ASSETS);
-  }
   self.skipWaiting();
-  event.waitUntil(addFilesToCache());
+  // Past the HTTP cache: a page it still holds from the previous deploy must not be stored.
+  const requests = ASSETS.map((asset) => new Request(asset, { cache: "reload" }));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)));
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)));
       await self.clients.claim();
-      for (const key of await caches.keys()) {
-        if (key !== CACHE) await caches.delete(key);
-      }
     })(),
   );
 });
 
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET" || !req.url.startsWith("http")) return;
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  async function respond() {
-    const url = new URL(event.request.url);
-    const cache = await caches.open(CACHE);
+  // The query is left out of the key: every search gets the same cached page, never the network.
+  const key = url.pathname;
+  if (!ASSETS.includes(key)) return;
 
-    if (ASSETS.includes(url.pathname) || CACHE_DESTINATIONS.includes(req.destination)) {
-      const response = await cache.match(url.pathname);
-
-      if (response) {
-        console.info(`(SW) ✅ - ${url.pathname}`);
-        return response;
-      } else {
-        console.info(`(SW) ❌ - ${url.pathname}`);
-      }
-    }
-
-    const response = await fetch(event.request);
-
-    if (!(response instanceof Response)) {
-      throw new Error("invalid response from fetch");
-    }
-
-    const shouldCache =
-      CACHE_DESTINATIONS.includes(req.destination) &&
-      !response.headers.get("cache-control")?.includes("no-store") &&
-      response.status === 200;
-
-    if (shouldCache) {
-      cache.put(event.request, response.clone());
-    }
-
-    return response;
-  }
-
-  event.respondWith(respond());
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      return (await cache.match(key)) ?? fetch(request);
+    })(),
+  );
 });

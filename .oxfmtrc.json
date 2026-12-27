@@ -4,6 +4,5 @@
   "singleQuote": false,
   "bracketSameLine": true,
   "singleAttributePerLine": true,
-  "sortImports": true,
-  "sortTailwindcss": true
+  "sortImports": true
 }
