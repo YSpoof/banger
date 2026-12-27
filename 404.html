@@ -1,1 +1,370 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Banger</title><meta name="title" content="Banger"><meta name="description" content="Banger: Procure coisas usando bangs!"><link title="Banger" rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="keywords" content="bangs, search, web, shortcuts, pesquisa, internet"><meta name="author" content="LZArt"><meta property="og:type" content="website"><meta property="og:url" content="https://banger.lzart.com.br/"><meta property="og:title" content="Banger"><meta property="og:description" content="Banger: Procure coisas usando bangs!"><meta property="og:image" content="https://banger.lzart.com.br/banger.webp"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://banger.lzart.com.br/"><meta property="twitter:title" content="Banger"><meta property="twitter:description" content="Banger: Procure coisas usando bangs!"><meta property="twitter:image" content="https://banger.lzart.com.br/banger.webp"><link rel="stylesheet" href="/assets/virtual_solid-ssr-entry-client-BBwpcXSw.css"><link rel="modulepreload" href="/assets/close-BHt7FHop.js"><link rel="modulepreload" href="/assets/customProviders-BZsSbuF9.js"><script type="module" src="/assets/virtual_solid-ssr-entry-client-Bf5i9s0n.js"></script></head><body></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<script>(function(){var e=`_PLACEHOLDER_`,t=e=>{if(typeof e!=`object`||!e)return!1;let{bang:t,name:n,url:r}=e;return typeof t==`string`&&typeof n==`string`&&typeof r==`string`},n=e=>{try{return new URL(e).protocol===`javascript:`}catch{return!1}},r=[{bang:`gg`,name:`Google`,url:`https://google.com/search?q=${e}`},{bang:`dd`,name:`DuckDuckGo`,url:`https://duckduckgo.com/?q=${e}`},{bang:`yt`,name:`YouTube`,url:`https://youtube.com/results?search_query=${e}`},{bang:`ytm`,name:`YouTube Music`,url:`https://music.youtube.com/search?q=${e}`},{bang:`gh`,name:`GitHub`,url:`https://github.com/search?q=${e}`},{bang:`npm`,name:`npmx`,url:`https://npmx.dev/search?q=${e}`},{bang:`ciu`,name:`Can I Use`,url:`https://caniuse.com/?search=${e}`},{bang:`mdn`,name:`MDN Web Docs`,url:`https://developer.mozilla.org/en-US/search?q=${e}`},{bang:`so`,name:`Stack Overflow`,url:`https://stackoverflow.com/search?q=${e}`},{bang:`wk`,name:`Wikipedia`,url:`https://pt.wikipedia.org/w/index.php?search=${e}`},{bang:`rd`,name:`Reddit`,url:`https://reddit.com/search?q=${e}`},{bang:`fb`,name:`Facebook`,url:`https://www.facebook.com/s.php?q=${e}`},{bang:`tt`,name:`Twitter`,url:`https://twitter.com/search?q=${e}`},{bang:`ct`,name:`Comando Torrents`,url:`https://comandotorrents.to/?s=${e}`},{bang:`pt`,name:`Pirate Torrents`,url:`https://thepiratetorrents.org/?s=${e}`},{bang:`igg`,name:`IGG Games`,url:`https://igg-games.com/?s=${e}`},{bang:`pcg`,name:`PCGames Torrents`,url:`https://pcgamestorrents.com/?s=${e}`}],i=e=>e===`cfg`||r.some(t=>t.bang===e),a=/!(\S+)\s*/g,o=(t,r,i)=>{let o=new URLSearchParams(t).get(`q`)?.trim();if(!o)return null;let c,l=o;for(let[e,t]of o.matchAll(a)){if(t.toLowerCase()===`cfg`)return null;if(c=r(t.toLowerCase())){l=o.replace(e,``).trim();break}}let u=(c??i()).url,d=l?u.replace(e,encodeURIComponent(l)):s(u);return n(d)?null:d},s=e=>{let t=e.indexOf(`/`,8);return t>-1?e.slice(0,t):e},c=`customProviders`,l=`defaultBang`,u=e=>{try{return JSON.parse(localStorage.getItem(e)??`null`)}catch{return null}},d=`{{ placeholder }}`,f=t=>({...t,url:t.url.replace(d,e)}),p=()=>{let e=u(c);return Array.isArray(e)?e.filter(t).filter(e=>!i(e.bang)&&!n(e.url)).map(f):[]},m=e=>r.find(t=>t.bang===e)??p().find(t=>t.bang===e),h=o(location.search,m,()=>{let e=u(l);return t(e)?m(e.bang)??f(e):r[0]});h&&(document.documentElement.hidden=!0,location.replace(h))})();</script>
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1" />
+<meta
+name="color-scheme"
+content="light dark" />
+<title>Banger</title>
+<meta
+name="description"
+content="Banger: Procure coisas usando bangs!" />
+<meta
+name="keywords"
+content="bangs, search, web, shortcuts, pesquisa, internet" />
+<meta
+name="author"
+content="LZArt" />
+<link
+title="Banger"
+rel="search"
+type="application/opensearchdescription+xml"
+href="/opensearch.xml" />
+<link
+rel="icon"
+type="image/svg+xml"
+href="/favicon.svg" />
+<meta
+property="og:type"
+content="website" />
+<meta
+property="og:url"
+content="https://banger.lzart.com.br/" />
+<meta
+property="og:title"
+content="Banger" />
+<meta
+property="og:description"
+content="Banger: Procure coisas usando bangs!" />
+<meta
+property="og:image"
+content="https://banger.lzart.com.br/banger.webp" />
+<meta
+name="twitter:card"
+content="summary_large_image" />
+  <script type="module" crossorigin src="/assets/index-CavM3uG_.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BXrNqFUs.css">
+</head>
+<body>
+<!-- Text is in Portuguese here; src/i18n.ts holds the English of every data-t element. -->
+<main class="column">
+<header class="stack">
+<div>
+<h1>Banger</h1>
+<p
+class="muted"
+data-t="tagline">
+Use bangs em qualquer navegador.
+</p>
+</div>
+<!-- One section at a time. A visit by !cfg opens the bangs; a first visit, the setup. -->
+<nav class="tabs">
+<button
+class="tab"
+type="button"
+aria-controls="bangsPanel"
+data-t="bangsTab">
+Bangs
+</button>
+<button
+class="tab"
+type="button"
+aria-controls="ownPanel"
+data-t="ownTab">
+Seus bangs
+</button>
+<button
+class="tab"
+type="button"
+aria-controls="setupPanel"
+data-t="setupTab">
+Instalação
+</button>
+</nav>
+</header>
+<section
+class="stack"
+id="bangsPanel"
+hidden>
+<p
+class="muted"
+data-t="hint">
+Clique em um bang para torná-lo o padrão.
+</p>
+<div class="row">
+<input
+class="input grow"
+type="search"
+id="filter"
+autocomplete="off"
+autocapitalize="none"
+spellcheck="false" />
+<span
+class="muted"
+role="status"
+id="count"></span>
+</div>
+<ul
+class="row"
+id="chips"></ul>
+<p
+class="empty muted"
+id="noMatch"
+hidden></p>
+</section>
+<section
+class="stack"
+id="ownPanel"
+hidden>
+<p
+class="empty muted"
+id="ownEmpty"
+data-t="ownEmpty">
+Nenhum bang personalizado ainda.
+</p>
+<ul
+class="stack"
+id="ownList"></ul>
+<div class="row">
+<button
+class="btn primary"
+type="button"
+id="add"
+data-t="add">
+Adicionar bang
+</button>
+<div class="row">
+<button
+class="btn quiet"
+type="button"
+id="export"
+data-t="export">
+Exportar
+</button>
+<button
+class="btn quiet"
+type="button"
+id="import"
+data-t="import">
+Importar
+</button>
+<input
+type="file"
+id="importFile"
+accept="application/json,.json"
+hidden />
+</div>
+</div>
+</section>
+<section
+class="split"
+id="setupPanel"
+hidden>
+<div class="stack">
+<p data-t="setup">Configure esta URL como motor de busca padrão do seu navegador:</p>
+<div class="box row url">
+<code id="setupUrl"></code>
+<button
+class="btn primary"
+type="button"
+id="copy"
+data-t="copy">
+Copiar
+</button>
+</div>
+<p class="links">
+<a
+id="chromeGuide"
+target="_blank"
+rel="noopener noreferrer"
+data-t="chromeGuide"
+>Como adicionar no Chrome</a
+>
+<a
+id="firefoxGuide"
+target="_blank"
+rel="noopener noreferrer"
+data-t="firefoxGuide"
+>Como adicionar no Firefox</a
+>
+</p>
+<p>
+<span data-t="usageType">Depois, digite</span> <code>!</code>
+<span data-t="usageBang">e o bang na barra de busca:</span>
+<code class="sample">!yt Angular</code>
+<span data-t="usageExample">pesquisa Angular no YouTube.</span>
+</p>
+<p class="muted">
+<span data-t="usageDefault">Sem bang, a busca vai para o motor padrão.</span>
+<code>!cfg</code> <span data-t="usageCfg">abre esta página.</span>
+</p>
+</div>
+<figure>
+<video
+class="video"
+src="/demo.mp4"
+preload="none"
+controls
+muted
+playsinline></video>
+<figcaption data-t="demoCaption">Velocidade real, o vídeo não está acelerado.</figcaption>
+</figure>
+</section>
+<footer>
+<a
+href="https://lzart.com.br"
+target="_blank"
+rel="noopener noreferrer"
+data-t="madeBy"
+>Desenvolvido por LZArt</a
+>
+<a
+href="/disclaimer.html"
+target="_blank"
+rel="noopener noreferrer"
+>Disclaimer</a
+>
+</footer>
+</main>
+<dialog
+class="modal"
+id="editor"
+aria-labelledby="editorTitle">
+<form
+class="stack"
+id="editorForm"
+novalidate>
+<h2 id="editorTitle"></h2>
+<div class="field">
+<label
+for="nameInput"
+data-t="name"
+>Nome</label
+>
+<input
+class="input"
+id="nameInput"
+placeholder="Arch Wiki"
+autocomplete="off"
+aria-describedby="nameError" />
+<p
+class="error"
+id="nameError"></p>
+</div>
+<div class="field">
+<label for="bangInput">Bang</label>
+<input
+class="input"
+id="bangInput"
+placeholder="aw"
+autocomplete="off"
+autocapitalize="none"
+spellcheck="false"
+aria-describedby="bangError" />
+<p
+class="error"
+id="bangError"></p>
+</div>
+<div class="field">
+<label for="urlInput">URL</label>
+<input
+class="input"
+id="urlInput"
+type="url"
+placeholder="https://example.com/search?q=_PLACEHOLDER_"
+autocomplete="off"
+aria-describedby="urlError urlHint" />
+<p
+class="error"
+id="urlError"></p>
+<p
+class="muted small"
+id="urlHint">
+<code>_PLACEHOLDER_</code> <span data-t="urlHint">é onde a busca entra.</span>
+</p>
+</div>
+<div class="row end">
+<button
+class="btn push"
+type="button"
+id="editorCancel"
+data-t="cancel">
+Cancelar
+</button>
+<button
+class="btn"
+type="button"
+id="editorTest"
+data-t="test">
+Testar
+</button>
+<button
+class="btn primary"
+id="editorSubmit"></button>
+</div>
+</form>
+</dialog>
+<dialog
+class="modal"
+id="remover"
+aria-labelledby="removerTitle">
+<form
+class="stack"
+method="dialog">
+<h2 id="removerTitle"></h2>
+<p id="removerText"></p>
+<div class="row end">
+<button
+class="btn"
+value="cancel"
+data-t="cancel">
+Cancelar
+</button>
+<button
+class="btn danger"
+value="ok"
+data-t="remove">
+Remover
+</button>
+</div>
+</form>
+</dialog>
+<dialog
+class="modal"
+id="importer"
+aria-labelledby="importerTitle">
+<form
+class="stack"
+method="dialog">
+<h2
+id="importerTitle"
+data-t="importTitle">
+Importar configurações?
+</h2>
+<p id="importerText"></p>
+<div class="row end">
+<button
+class="btn"
+value="cancel"
+data-t="cancel">
+Cancelar
+</button>
+<button
+class="btn primary"
+value="ok"
+data-t="import">
+Importar
+</button>
+</div>
+</form>
+</dialog>
+<div
+class="toast"
+role="status"
+id="toast"></div>
+</body>
+</html>
